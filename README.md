@@ -4,6 +4,14 @@ Portable, public Skills for AI coding agents.
 
 ## Included Skills
 
+### development-review
+
+Choose review depth by risk: briefly check low-risk edits, challenge proposals
+before changes to important boundaries, and independently review completed
+features against requirements, actual code, fixed commit ranges and evidence.
+Uses existing agent tools and model configuration, with a convergence checkpoint
+after the first complete review and focused re-review. No review service required.
+
 ### openclash-ops
 
 Diagnose and safely operate an OpenClash/Mihomo transparent proxy. It separates
@@ -96,6 +104,7 @@ Copy the Skill directory into the shared user-level Skill location:
 mkdir -p ~/.agents/skills
 cp -R skills/use-agent-chrome ~/.agents/skills/use-agent-chrome
 cp -R skills/memory ~/.agents/skills/memory
+cp -R skills/development-review ~/.agents/skills/development-review
 ~~~
 
 `rss-ops` and `openclash-ops` contain machine-local placeholders; install them
@@ -157,6 +166,7 @@ python3 /path/to/quick_validate.py skills/use-agent-chrome
 python3 /path/to/quick_validate.py skills/rss-ops
 python3 /path/to/quick_validate.py skills/openclash-ops
 python3 /path/to/quick_validate.py skills/memory
+python3 /path/to/quick_validate.py skills/development-review
 python3 /path/to/skill_repo.py validate .
 ~~~
 
