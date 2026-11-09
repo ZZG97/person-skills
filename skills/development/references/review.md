@@ -1,35 +1,19 @@
----
-name: development-review
-description: Review development proposals before changes to important boundaries, and independently review completed feature changes using requirements, actual code, commit ranges and verification evidence. Use when coordinating or performing design review or code review; ordinary low-risk wording edits need only a brief check.
----
-
 # Development Review
 
-Choose review depth by the behavior affected. Keep investigation, design,
-implementation and testing with one implementing conversation. Do not require a
-permanent architect or a fixed planning/development/testing role chain.
+Read this reference when reviewing or coordinating a proposal or completed change.
+Review depth is selected in the parent [development Skill](../SKILL.md).
 
-## Select The Review
-
-- Low-risk wording or similarly bounded changes: check the actual diff and affected
-  behavior briefly. Do not require a separate reviewer merely to satisfy a ritual.
-  Small diffs that change instructions, access or side effects can still be material.
-- Ordinary feature work: independently review the completed code before calling it
-  ready. Tests alone, regardless of count, do not constitute review.
-- Important boundaries (conversation/session model, durable data structures,
-  permissions, deployment or comparable risk): independently review a short
-  proposal and current code **before coding**, then review the completed change.
-  Investigation needed to write the proposal may proceed first.
+## Arrange Independent Review
 
 Independence means a fresh context, not a different model. Use an available fresh
 subagent or review conversation, without inheriting the developer's full transcript.
 Use the existing work model configuration unless the user requests otherwise;
 do not silently select a costly model. The coordinator supplies a bounded handoff,
 so the user does not carry messages between roles. Keep one work topic per matter;
-an independent subagent need not create another matter. In Sage, a work topic
-cannot create other work topics: use an available fresh subagent there, or return
-the review handoff to the main coordinator to arrange it through existing tools.
-Never label a developer's self-check as independent review. If no independent
+an independent subagent need not create another matter. If the implementation
+conversation cannot launch an independent reviewer, return the bounded handoff to
+the coordinator to arrange one through available tools. Never label a developer's
+self-check as independent review. If no independent
 execution path is available, report that specific gap after checking the actual
 interfaces; do not build a review platform to fill it.
 
@@ -49,8 +33,9 @@ and baseline commit, relevant code entry points, and a short proposal answering:
 
 The reviewer reads the actual implementation and relevant contracts, not just the
 proposal. Check whether the need is established, whether existing capabilities can
-be reused, whether the design is too heavy, and which failure/compatibility or
-authorization boundaries matter. Before declaring a platform incapable, inspect
+be reused, whether the design is too heavy, and which failure, explicit compatibility,
+or authorization requirements matter. Do not demand compatibility layers solely
+because an internal interface changes. Before declaring a platform incapable, inspect
 the complete relevant interface parameters, SDK types and protocol events; rule
 out a faulty probe when an experiment fails.
 

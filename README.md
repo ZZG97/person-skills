@@ -4,13 +4,21 @@ Portable, public Skills for AI coding agents.
 
 ## Included Skills
 
-### development-review
+### development
+
+Cross-project judgment for implementation, debugging, refactoring, and review:
+
+- fix root causes at their owning boundary and reuse existing capabilities;
+- avoid repeating knowledge and introduce abstractions for concrete benefits;
+- change incorrect interfaces directly without default legacy compatibility layers;
+- make failure contracts and fault boundaries explicit;
+- verify changed behavior and distinguish source checks from live acceptance.
 
 Choose review depth by risk: briefly check low-risk edits, challenge proposals
 before changes to important boundaries, and independently review completed
-features against requirements, actual code, fixed commit ranges and evidence.
-Uses existing agent tools and model configuration, with a convergence checkpoint
-after the first complete review and focused re-review. No review service required.
+features. The detailed method lives in `references/review.md` and uses existing
+agent tools and model configuration, with a convergence checkpoint after one
+complete review and a focused re-review. No review service required.
 
 ### openclash-ops
 
@@ -104,7 +112,14 @@ Copy the Skill directory into the shared user-level Skill location:
 mkdir -p ~/.agents/skills
 cp -R skills/use-agent-chrome ~/.agents/skills/use-agent-chrome
 cp -R skills/memory ~/.agents/skills/memory
-cp -R skills/development-review ~/.agents/skills/development-review
+cp -R skills/development ~/.agents/skills/development
+~~~
+
+For a Skill Kit managed installation, preview and apply the development Skill:
+
+~~~bash
+python3 /path/to/skill_repo.py plan . --target ~/.agents/skills --skills development
+python3 /path/to/skill_repo.py apply . --target ~/.agents/skills --skills development
 ~~~
 
 `rss-ops` and `openclash-ops` contain machine-local placeholders; install them
@@ -166,7 +181,7 @@ python3 /path/to/quick_validate.py skills/use-agent-chrome
 python3 /path/to/quick_validate.py skills/rss-ops
 python3 /path/to/quick_validate.py skills/openclash-ops
 python3 /path/to/quick_validate.py skills/memory
-python3 /path/to/quick_validate.py skills/development-review
+python3 /path/to/quick_validate.py skills/development
 python3 /path/to/skill_repo.py validate .
 ~~~
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "person-skills",
-  "skills": ["use-agent-chrome", "rss-ops", "openclash-ops", "memory", "development-review"],
+  "skills": ["use-agent-chrome", "rss-ops", "openclash-ops", "memory", "development"],
   "variables": {
     "OPENCLASH_API_URL": {
       "type": "string",
