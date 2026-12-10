@@ -157,6 +157,7 @@ function health(profile, timeout = 1500) {
 function run(commandName, commandArgs, options = {}) {
   const result = spawnSync(commandName, commandArgs, {
     encoding: "utf8",
+    env: options.env,
     stdio: options.capture ? "pipe" : "inherit",
   });
   if (result.error) throw new Error(`${commandName} failed: ${result.error.message}`);
@@ -780,7 +781,13 @@ async function main() {
       fail("--session is required and may contain only letters, numbers, _ and -");
     }
     await ensureStarted(profile);
-    run("playwright-cli", [`-s=${session}`, "attach", `--cdp=${endpoint(profile)}`]);
+    const env = { ...process.env };
+    if (process.platform === "linux" && env.AGENT_CHROME_KEEP_SESSION !== "1") {
+      const guard = path.join(__dirname, "agent-chrome-idle-guard.js");
+      env.NODE_OPTIONS = [env.NODE_OPTIONS, `--require ${JSON.stringify(guard)}`].filter(Boolean).join(" ");
+      env.AGENT_CHROME_GUARD_REGISTRY = configPath;
+    }
+    run("playwright-cli", [`-s=${session}`, "attach", `--cdp=${endpoint(profile)}`], { env });
     return;
   }
   fail(`unknown command: ${command}`);

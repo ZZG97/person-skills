@@ -169,6 +169,15 @@ isolate tabs, extension state, or account-wide mutations.
 - Never close or kill the persistent browser unless the user explicitly asks.
 - Treat a cloned profile as equally sensitive as its source.
 
+## Automatic housekeeping
+
+Use [housekeeping.md](references/housekeeping.md) to preview, enable, inspect,
+or remove periodic cleanup on Linux. The profile helper instruments new attached
+daemons so cleanup can identify idle sessions through native client connections.
+Tab pruning is opt-in per profile. Configure `businessTabIdleSeconds` separately
+to expire long-idle HTTP(S) targets. Active connections block page closure. An
+automation connection does not reset unchanged targets' ages.
+
 ## Recovery
 
 - Run list, then status for the selected profile.
